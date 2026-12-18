@@ -19,7 +19,7 @@ In Settings > Pages la sorgente deve essere "GitHub Actions".
 ## Struttura
 
 - `src/app/app.ts`: componente unico con contenuti (prodotti, sedi, orari) ed effetti GSAP
-  (titolo a parole, reveal allo scroll, parallasse, contatore, "pioggia di graffe" al tocco).
+  (titolo a parole, reveal allo scroll, parallasse, contatore).
 - `src/styles.css`: palette del logo (azzurro #3A8FD6 su crema #F0E6D2, accenti rosa e cioccolato).
 - `public/`: logo, video dell'hero (`hero.mp4`, `poster.jpg`) e foto scontornate dei dolci.
 - `video/`: progetto Remotion che genera il video in loop dell'hero.

@@ -58,7 +58,6 @@ const TEL = '331 246 1699';
       <img class="vola v2" src="cornetto.png" alt="" aria-hidden="true">
       <img class="vola v3" src="crepe.png" alt="" aria-hidden="true">
     </div>
-    <p class="tocca" aria-hidden="true">Tocca ovunque: piovono graffe</p>
   </section>
 
   <section class="nastro" aria-hidden="true">
@@ -137,12 +136,6 @@ const TEL = '331 246 1699';
     <p class="nota chiara">WhatsApp collegato allo stesso numero: da verificare che sia attivo.</p>
   </section>
 </main>
-<div class="decor" aria-hidden="true">
-  <img class="px p1" src="graffa.png" alt="">
-  <img class="px p2" src="cornetto.png" alt="">
-  <img class="px p3" src="crepe.png" alt="">
-  <img class="px p4" src="graffa.png" alt="">
-</div>
 
 <footer>
   <span>A' Graff · Via Antonio d'Auria 230, Sant'Anastasia (NA) · Tel. {{ tel }}</span>
@@ -239,41 +232,13 @@ export class App implements AfterViewInit, OnDestroy {
       const conta = { v: 1990 };
       gsap.to(conta, { v: 2012, duration: 1.6, ease: 'power2.out', snap: { v: 1 }, onUpdate: () => this.anno.set(Math.round(conta.v)),
         scrollTrigger: { trigger: '.storia', start: 'top 75%' } });
-      // parallax pastries drifting and spinning with the scroll
-      const vel = [0.6, -0.4, 0.8, -0.7];
-      gsap.utils.toArray<HTMLElement>('.decor .px').forEach((el, i) => {
-        gsap.to(el, { yPercent: vel[i] * -260, rotate: vel[i] * 360, ease: 'none',
-          scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1 } });
-      });
       gsap.to('.nastro div', { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '.nastro', scrub: 1 } });
     }, root);
-    root.addEventListener('pointerdown', this.pioggia);
   }
 
   ngOnDestroy(): void {
     this.ctx?.revert();
-    (this.host.nativeElement as HTMLElement).removeEventListener('pointerdown', this.pioggia);
   }
-
-  // tap anywhere: a burst of tiny graffe, cornetti and sugar flies out with gravity
-  private readonly pioggia = (e: PointerEvent): void => {
-    if ((e.target as HTMLElement).closest('a,button,video')) return;
-    const foto = ['graffa.png', 'cornetto.png', 'crepe.png'];
-    for (let i = 0; i < 14; i++) {
-      const zucchero = i > 8;
-      const el = document.createElement(zucchero ? 'i' : 'img');
-      el.className = zucchero ? 'scoppio zucchero' : 'scoppio';
-      if (!zucchero) (el as HTMLImageElement).src = foto[i % 3];
-      el.style.left = e.clientX + 'px';
-      el.style.top = e.clientY + 'px';
-      document.body.appendChild(el);
-      const ang = gsap.utils.random(-Math.PI, 0);
-      const forza = gsap.utils.random(120, 320);
-      gsap.timeline({ onComplete: () => el.remove() })
-        .to(el, { x: Math.cos(ang) * forza, y: Math.sin(ang) * forza, rotate: gsap.utils.random(-360, 360), scale: gsap.utils.random(0.7, 1.3), duration: 0.55, ease: 'power2.out' })
-        .to(el, { y: '+=' + gsap.utils.random(260, 480), opacity: 0, duration: 0.9, ease: 'power2.in' });
-    }
-  };
 
   protected maps(s: Sede): string {
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("A' Graff " + s.indirizzo + ' ' + s.citta);
