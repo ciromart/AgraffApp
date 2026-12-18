@@ -11,6 +11,11 @@ npm start          # sviluppo su http://localhost:4200
 npm run build      # build in dist/agraff/browser (base href ./, va bene anche in una sottocartella)
 ```
 
+## Pubblicazione
+
+Ogni push su `main` builda e pubblica la pagina su GitHub Pages con la Action in `.github/workflows/deploy.yml`.
+In Settings > Pages la sorgente deve essere "GitHub Actions".
+
 ## Struttura
 
 - `src/app/app.ts`: componente unico con contenuti (prodotti, sedi, orari) ed effetti GSAP
