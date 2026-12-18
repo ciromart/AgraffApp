@@ -66,7 +66,6 @@ section{padding:72px max(16px,calc((100% - 1200px)/2))}
 .neve{position:absolute;inset:0;pointer-events:none;z-index:3}
 .neve i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;box-shadow:0 0 4px rgba(255,255,255,.9),0 0 0 1px rgba(58,143,214,.08);animation:cade linear infinite}
 @keyframes cade{to{transform:translate(var(--drift),105vh) rotate(180deg)}}
-.neve b{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(58,143,214,.5);animation:sbuffo 1.1s ease-out forwards}
 @keyframes sbuffo{to{transform:translate(var(--dx),var(--dy));opacity:0}}
 @media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center;padding-top:32px}.hero .azioni{justify-content:center}.sotto{margin-inline:auto}.vetrina{max-width:380px}}
 

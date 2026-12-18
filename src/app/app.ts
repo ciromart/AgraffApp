@@ -6,7 +6,6 @@ gsap.registerPlugin(ScrollTrigger);
 interface Prodotto { nome: string; testo: string; disegno: 'crepe' | 'graffa' | 'cornetto' | 'coppa'; colore: string; foto?: string; }
 interface Sede { citta: string; indirizzo: string; tel: string; verificata: boolean; }
 interface Fiocco { x: number; size: number; dur: number; delay: number; drift: number; }
-interface Spolvero { id: number; x: number; y: number; dx: number; dy: number; }
 
 const TEL = '331 246 1699';
 
@@ -28,14 +27,11 @@ const TEL = '331 246 1699';
 </header>
 
 <main id="top">
-  <section class="hero" (pointermove)="spolvera($event)">
+  <section class="hero">
     <div class="neve" aria-hidden="true">
       @for (f of fiocchi; track $index) {
         <i [style.left.%]="f.x" [style.width.px]="f.size" [style.height.px]="f.size"
            [style.animation-duration.s]="f.dur" [style.animation-delay.s]="f.delay" [style.--drift.px]="f.drift"></i>
-      }
-      @for (s of spolveri(); track s.id) {
-        <b [style.left.px]="s.x" [style.top.px]="s.y" [style.--dx.px]="s.dx" [style.--dy.px]="s.dy"></b>
       }
     </div>
 
@@ -210,9 +206,6 @@ export class App implements AfterViewInit, OnDestroy {
     drift: (Math.random() - 0.5) * 80,
   }));
 
-  protected readonly spolveri = signal<Spolvero[]>([]);
-  private nextId = 0;
-  private ultimo = 0;
 
   ngAfterViewInit(): void {
     const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -244,21 +237,4 @@ export class App implements AfterViewInit, OnDestroy {
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("A' Graff " + s.indirizzo + ' ' + s.citta);
   }
 
-  protected spolvera(e: PointerEvent): void {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const now = performance.now();
-    if (now - this.ultimo < 40) return;
-    this.ultimo = now;
-    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    const nuovi = Array.from({ length: 3 }, () => ({
-      id: this.nextId++,
-      x: e.clientX - r.left,
-      y: e.clientY - r.top,
-      dx: (Math.random() - 0.5) * 60,
-      dy: 30 + Math.random() * 60,
-    }));
-    this.spolveri.update(l => [...l, ...nuovi].slice(-60));
-    const ids = new Set(nuovi.map(n => n.id));
-    setTimeout(() => this.spolveri.update(l => l.filter(s => !ids.has(s.id))), 1100);
-  }
 }
